@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roltec</title>
+<meta name="claude:search" content="برنامج عربي لإدارة مكتب محاماة: القضايا والموكلين، رول الجلسات والتأجيلات والتنبيهات، حسابات المحامين وإيجار المكتب والمصروفات. A law office management app with sound alarm and phone notifications for important alerts.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14282b;--mute:#5d7072;--line:#dfe7e6;--main:#12474b;--gold:#a87b2f;--on:#fff;--hot:#b4233f;--soft:#eaf1f0;--head:#12474b;--sh:0 6px 20px rgba(18,71,75,.08);color-scheme:only light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1416;--card:#142023;--ink:#e9efed;--mute:#93a6a5;--line:#243538;--main:#d9b36c;--gold:#d9b36c;--on:#131c1e;--hot:#ff8496;--soft:#1b2b2f;--head:#10282b;--sh:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1416;--card:#142023;--ink:#e9efed;--mute:#93a6a5;--line:#243538;--main:#d9b36c;--gold:#d9b36c;--on:#131c1e;--hot:#ff8496;--soft:#1b2b2f;--head:#10282b;--sh:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Cairo,Tahoma,sans-serif;transition:background .25s,color .25s}
+main{max-width:680px;margin:auto;padding:14px}
+.top{display:flex;align-items:center;gap:8px;background:var(--head);color:#fff;border-radius:20px;padding:16px 18px;border-bottom:3px solid var(--gold);box-shadow:var(--sh)}
+.top h1{margin:0;margin-inline-end:auto;font-size:25px;font-weight:800}
+.top button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22);border-radius:99px;min-height:40px;min-width:40px}
+h2{font-size:18px;margin:22px 0 10px}
+#st{margin:6px 6px 0;font-size:12px}
+nav{display:flex;gap:4px;overflow-x:auto;margin:12px 0;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+nav button{flex:1 0 auto;border-color:transparent;background:transparent;color:var(--mute);font-weight:600}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+input,select{background:var(--soft);min-height:44px}
+button{cursor:pointer;white-space:nowrap;transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.on,.go,nav button.on{background:var(--main);color:var(--on);border-color:var(--main);font-weight:600}
+.row{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:14px;padding:13px 16px;margin:10px 0;box-shadow:var(--sh)}
+.hot{border-inline-start-color:var(--hot)}.hot b{color:var(--hot)}
+small{color:var(--mute);display:block}
+.act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.act button{font-size:13px;padding:4px 14px;background:var(--soft);border-color:transparent}
+.act button.go,.act button.on{background:var(--main);color:var(--on)}
+label{display:block;margin:10px 0;font-weight:600}label input,label select{width:100%;margin-top:4px;font-weight:400}
+#al{margin:10px 0}#al .go{width:100%;padding:12px}
+#ov{position:fixed;inset:0;z-index:99;background:rgba(5,12,14,.7);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+#ov[hidden]{display:none}
+#ov>div{background:var(--card);border:2px solid var(--hot);border-radius:20px;max-width:440px;width:100%;max-height:80vh;overflow:auto;padding:18px;animation:pl 1.2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(180,35,63,.3)}}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow-x:auto;box-shadow:var(--sh)}
+.pl table{width:100%;border-collapse:collapse;text-align:center}
+.pl th{font-size:13px;color:var(--mute);background:var(--soft);border-bottom:2px solid var(--gold);padding:9px 6px}
+.pl td{padding:9px 6px;border-bottom:1px solid var(--line)}
+.pl td:first-child,.pl th:first-child{text-align:start}
+.pl .tot td{font-weight:800;border-bottom:0;border-top:2px solid var(--main);background:var(--soft)}
+.pl .neg{color:var(--hot);font-weight:700}.pl small{margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}#lock[hidden]{display:none}#lock form{width:100%;max-width:360px}#lock button{width:100%}
+</style></head><body><main>
+<div class="top"><h1>Roltec</h1><button id="th" type="button"></button><button id="lg" data-n="lang">English</button></div><small id="st">جارٍ التحميل…</small>
+<nav id="nav"></nav><div id="al"></div><div id="ov" hidden></div><div id="v"></div></main>
+<div id="lock"><form id="lf"><h2>Roltec — تسجيل الدخول</h2><label>الإيميل<input id="em" type="email" required autocomplete="username"></label><label>كلمة السر<input id="pw" type="password" required autocomplete="current-password"></label><button class="go">دخول</button><p id="msg" role="alert">جارٍ التحميل…</p></form></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+(()=>{const h=document.documentElement,b=document.getElementById('th');let t;try{t=localStorage.getItem('theme')}catch(e){}
+const set=v=>{t=v;h.dataset.theme=v;b.textContent=v=='dark'?'☀️':'🌙';b.title=b.ariaLabel=v=='dark'?'الوضع النهاري':'الوضع الليلي'};
+set(t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+b.onclick=()=>{set(t=='dark'?'light':'dark');try{localStorage.setItem('theme',t)}catch(e){}}})();
+</script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const left=d=>Math.round((Date.parse(d)-Date.parse(today()))/864e5);
+const when=n=>n<0?'فات موعدها بـ '+-n+' يوم':n==0?'اليوم':n==1?'غداً':'بعد '+n+' يوم';
+const F={
+sessions:['الجلسات',[['case','القضية','cases'],['date','تاريخ الجلسة','date'],['court','المحكمة / الدائرة'],['lawyer','المحامي المكلف','lawyers'],['alert','نبهني قبلها بـ (أيام)',[1,2,3,4,5,6,7]],['req','المطلوب في الجلسة'],['decision','قرار الجلسة']]],
+cases:['القضايا',[['title','رقم القضية / العنوان'],['year','سنة القضية','number'],['client','اسم الموكل'],['phone','تليفون الموكل','tel'],['opp','الخصم'],['poa','رقم التوكيل'],['court','المحكمة'],['circuit','الدائرة'],['type','نوع القضية',['مدني','جنائي','أسرة','تجاري','عمالي','إداري','أخرى']],['lawyer','المحامي المسؤول','lawyers'],['status','حالة القضية',['متداولة','منتهية']],['fee','إجمالي الأتعاب','number']]],
+lawyers:['المحامين',[['name','الاسم'],['phone','التليفون','tel'],['pay','المرتب أو النسبة المتفق عليها']]],
+money:['الحسابات',[['kind','النوع',['أتعاب محصلة','مرتب / نسبة محامي','إيجار المكتب','كهرباء','مياه','إنترنت','رسوم محاكم','نثريات','مصروفات أخرى']],['amount','المبلغ','number'],['date','التاريخ / الاستحقاق','date'],['paid','الحالة',['تم','مستحق']],['case','القضية (للأتعاب)','cases'],['lawyer','المحامي','lawyers'],['note','ملاحظات']]]};
+let data={},tab='home',col=null,armed='',q='';
+const norm=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim().toLowerCase();
+function find(){document.querySelectorAll('#v .row').forEach(el=>{const r=data[el.querySelector('[data-a=edit]').dataset.id];el.hidden=!norm(r.title+' | '+num(r)+' | '+r.title+'/'+r.year+' | '+r.poa+' | '+r.client).includes(norm(q))})}
+const num=c=>!c?.title?'':(/^[\d٠-٩]+$/.test(c.title)?'قضية ':'')+c.title+(c.year?' لسنة '+c.year:'');
+const all=t=>Object.entries(data).filter(x=>x[1].t==t);
+const name=id=>data[id]?num(data[id])||data[id].name:'';
+const sum=a=>a.reduce((s,x)=>s+(+x[1].amount||0),0);
+const local=()=>{try{localStorage.setItem('office',JSON.stringify(data))}catch(e){$('st').textContent='تعذر الحفظ على هذا الجهاز'}};
+async function save(id,v){const old=data[id];if(v)data[id]=v;else delete data[id];draw();
+ if(!col)return local();
+ try{v?await col.doc(id).set(v):await col.doc(id).delete()}catch(e){old?data[id]=old:delete data[id];draw();$('st').textContent='لم يتم الحفظ، حاول مرة أخرى'}}
+const btn=(a,id,l)=>`<button data-a="${a}" data-id="${id}">${l}</button>`;
+function card([id,r]){const t=r.t;let h='',hot=false,extra='';
+ if(t=='sessions'){const n=left(r.date),c=data[r.case]||{};hot=!r.done&&n<=+r.alert;
+  h=`<b>${r.done?'انتهت':when(n)}</b> · ${esc(r.date)}<div>${esc(num(c))} — ${esc(c.client)}</div><small>${esc([r.court,name(r.lawyer),r.req,r.decision&&'القرار: '+r.decision,r.history&&'تأجلت من: '+r.history].filter(Boolean).join('، '))}</small>`;
+  if(!r.done)extra=btn('post',id,'تأجيل')+btn('done',id,'انتهت')+btn('ics',id,'أضف للتقويم')}
+ if(t=='cases'){const got=sum(all('money').filter(x=>x[1].case==id&&x[1].kind=='أتعاب محصلة'&&x[1].paid=='تم'));
+  h=`<b>${esc(num(r))}</b><div>${esc(r.client)} ضد ${esc(r.opp)}</div><small>${esc([r.type,r.court,r.circuit,name(r.lawyer),r.status].filter(Boolean).join('، '))}<br>توكيل ${esc(r.poa)} · ${esc(r.phone)}<br>الأتعاب ${+r.fee||0} · المحصل ${got} · الباقي ${(+r.fee||0)-got}</small>`}
+ if(t=='lawyers'){const m=all('money').filter(x=>x[1].lawyer==id&&x[1].kind=='مرتب / نسبة محامي');
+  h=`<b>${esc(r.name)}</b><small>${esc(r.phone)} · الاتفاق: ${esc(r.pay)}<br>المدفوع ${sum(m.filter(x=>x[1].paid=='تم'))} · المستحق ${sum(m.filter(x=>x[1].paid!='تم'))}<br>جلسات قادمة: ${all('sessions').filter(x=>x[1].lawyer==id&&!x[1].done).length}</small>`}
+ if(t=='money'){hot=r.paid!='تم'&&left(r.date)<=7;
+  h=`<b>${esc(r.kind)}: ${+r.amount||0} ج</b><small>${esc([r.date,r.paid=='تم'?'تم':'مستحق ('+when(left(r.date))+')',name(r.case),name(r.lawyer),r.note].filter(Boolean).join('، '))}</small>`;
+  if(r.paid!='تم')extra=btn('pay',id,'تم السداد')}
+ return `<div class="row${hot?' hot':''}">${h}<div class="act">${extra}${btn('edit',id,'تعديل')}${btn('del',id,armed==id?'اضغط للتأكيد':'حذف')}</div></div>`}
+const list=(a,empty)=>a.length?a.map(card).join(''):`<small>${empty}</small>`;
+function draw(){
+ $('nav').innerHTML=[['home','الرئيسية'],...Object.keys(F).map(k=>[k,F[k][0]])].map(([k,l])=>`<button class="${tab==k?'on':''}" data-a="tab" data-id="${k}">${l}</button>`).join('');
+ const open=all('sessions').filter(x=>!x[1].done).sort((a,b)=>a[1].date.localeCompare(b[1].date));
+ if(tab=='home'){const m=all('money').filter(x=>x[1].paid=='تم'&&x[1].date.slice(0,7)==today().slice(0,7)),inc=sum(m.filter(x=>x[1].kind=='أتعاب محصلة'));
+  const week=open.filter(x=>left(x[1].date)>=0&&left(x[1].date)<=7).length,y=today().slice(0,4),months={};
+  all('money').filter(x=>x[1].paid=='تم'&&x[1].date.startsWith(y)).forEach(([,r])=>{const k=r.date.slice(0,7),o=months[k]||(months[k]=[0,0]);o[r.kind=='أتعاب محصلة'?0:1]+=+r.amount||0});
+  const tot=Object.values(months).reduce((s,o)=>[s[0]+o[0],s[1]+o[1]],[0,0]),line=(k,o,t)=>`<tr${t?' class="tot"':''}><td>${k}</td><td>${o[0]}</td><td>${o[1]}</td><td class="${o[0]-o[1]<0?'neg':''}">${o[0]-o[1]}</td></tr>`;
+  $('v').innerHTML=`<div class="row">قضايا متداولة: <b>${all('cases').filter(x=>x[1].status!='منتهية').length}</b><br>جلسات اليوم: <b>${open.filter(x=>x[1].date==today()).length}</b> · خلال 7 أيام: <b>${week}</b></div><h2>تنبيهات</h2>${list([...open.filter(x=>left(x[1].date)<=+x[1].alert),...all('money').filter(x=>x[1].paid!='تم'&&left(x[1].date)<=7)],'لا توجد تنبيهات الآن. ابدأ بإضافة قضية ثم جلساتها.')}<h2>باقي الجلسات</h2>${list(open.filter(x=>left(x[1].date)>+x[1].alert),'لا توجد جلسات أخرى.')}<h2>هذا الشهر</h2><div class="row">المحصل ${inc} ج<br>المصروف ${sum(m)-inc} ج<br><b>الصافي ${2*inc-sum(m)} ج</b></div><h2>الأرباح والخسائر ${y}</h2><div class="pl"><table><thead><tr><th>الشهر</th><th>الدخل</th><th>المصروفات</th><th>الصافي</th></tr></thead><tbody>${Object.keys(months).sort().map(k=>line(k,months[k])).join('')||'<tr><td colspan="4">لا توجد بيانات بعد.</td></tr>'}${line('إجمالي السنة',tot,1)}</tbody></table><small>المبالغ بالجنيه المصري</small></div>`;return}
+ const a=tab=='sessions'?[...open,...all(tab).filter(x=>x[1].done)]:all(tab);
+ $('v').innerHTML=`<button class="go" data-a="new">إضافة إلى ${F[tab][0]}</button>${list(a,'لا توجد بيانات بعد.')}`;
+ if(tab=='cases'){const i=document.createElement('input');i.type='search';i.placeholder='رقم القضية أو التوكيل أو اسم الموكل';i.setAttribute('aria-label',i.placeholder);i.style.cssText='width:100%;margin-top:8px';i.value=q;i.oninput=()=>{q=i.value;find()};$('v').querySelector('.go').after(i);find()}}
+function form(t,id,only){const r=data[id]||{};
+ $('v').innerHTML=`<h2>${only?'تأجيل الجلسة':F[t][0]}</h2>`+F[t][1].filter(f=>!only||f[0]=='date'||f[0]=='req'||f[0]=='decision').map(([k,l,y])=>{
+  const v=only&&(k=='date'||k=='decision')?'':r[k]??(k=='alert'?3:k=='date'?today():'');
+  const o=Array.isArray(y)?y.map(x=>[x,x]):F[y]?[['','—'],...all(y).map(([i,x])=>[i,num(x)||x.name])]:null;
+  return `<label>${l}${o?`<select id="f_${k}">${o.map(([a,b])=>`<option value="${esc(a)}"${a==v?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="f_${k}" type="${y||'text'}" value="${esc(v)}">`}</label>`}).join('')+'<button class="go" id="ok">حفظ</button> <button data-a="back">إلغاء</button>';
+ $('ok').onclick=()=>{const n={...r,t};F[t][1].forEach(([k])=>{const e=$('f_'+k);if(e)n[k]=e.value.trim()});
+  const miss={sessions:'date',cases:'title',lawyers:'name',money:'amount'}[t];
+  if(!n[miss]||(t=='money'&&!n.date)){$('st').textContent='أكمل التاريخ والبيانات الأساسية أولاً';return}
+  if(only)n.history=[r.history,r.date+(n.decision?' ('+n.decision+')':'')].filter(Boolean).join(' ثم ');
+  $('st').textContent='';save(id||'i'+Date.now()+Math.random().toString(36).slice(2,6),n)}}
+async function ics(r){const c=data[r.case]||{},d=r.date.replace(/-/g,''),x=s=>String(s??'').replace(/[\\;,]/g,'\\$&');
+ const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//office//AR','BEGIN:VEVENT','UID:'+Date.now()+'@office','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T090000','DTEND:'+d+'T100000','SUMMARY:'+x('جلسة '+num(c)+' - '+(c.client||'')),'LOCATION:'+x(r.court),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Session','TRIGGER:-P'+(+r.alert||1)+'D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{const dl=await window.claude?.use('downloads');if(dl)await dl.save({filename:'session.ics',data:text});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download='session.ics';document.body.append(a);a.click();a.remove()}}catch(e){$('st').textContent='تعذر تنزيل ملف التقويم هنا'}}
+
+let on=false,ring=null,ctx=null,seen={};
+try{on=localStorage.getItem('alon')=='1';seen=JSON.parse(localStorage.getItem('seen')||'{}')}catch(e){}
+const T=()=>today();
+function alerts(){return[...all('sessions').filter(x=>!x[1].done&&left(x[1].date)<=+x[1].alert),...all('money').filter(x=>x[1].paid!='تم'&&left(x[1].date)<=7)]}
+function atxt([id,r]){if(r.t=='sessions'){const c=data[r.case]||{};return '⚖️ جلسة '+when(left(r.date))+': '+num(c)+' — '+(c.client||'')+(r.court?' ('+r.court+')':'')}
+ return '💰 '+r.kind+' '+(+r.amount||0)+' ج — '+when(left(r.date))}
+function beep(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();
+ [0,.3,.6].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime+t;o.type='square';o.frequency.value=t==.3?660:880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.25);o.start(n);o.stop(n+.25)});
+ navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+function stopRing(){clearInterval(ring);ring=null;$('ov').hidden=true;navigator.vibrate&&navigator.vibrate(0)}
+function popup(lines){$('ov').innerHTML='<div><h2 style="margin-top:0;color:var(--hot)">🔔 تنبيه هام</h2>'+lines.map(l=>'<div class="row hot">'+esc(l)+'</div>').join('')+'<button class="go" style="width:100%;padding:10px" data-n="stop">تم — إيقاف الصوت</button></div>';$('ov').hidden=false;
+ beep();clearInterval(ring);ring=setInterval(beep,4000)}
+function notify(lines){try{if('Notification'in window&&Notification.permission=='granted')new Notification(lang=='en'?'🔔 Roltec — Important alert':'🔔 Roltec — تنبيه هام',{body:lines.map(l=>lang=='en'?tr(l):l).join('\n'),tag:'office-'+T(),requireInteraction:true,lang:'ar',dir:'rtl'})}catch(e){}}
+function check(){if(!on)return;const fresh=alerts().filter(([id,r])=>!seen[id+'|'+r.date+'|'+T()]);
+ if(!fresh.length)return;fresh.forEach(([id,r])=>seen[id+'|'+r.date+'|'+T()]=1);
+ try{const k={};Object.keys(seen).filter(x=>x.endsWith('|'+T())).forEach(x=>k[x]=1);seen=k;localStorage.setItem('seen',JSON.stringify(seen))}catch(e){}
+ const lines=fresh.map(atxt);popup(lines);notify(lines)}
+function aui(){$('al').innerHTML=on?'<div class="row">🔔 التنبيهات الصوتية مفعّلة <div class="act"><button data-n="test">تجربة الصوت</button><button data-n="off">إيقاف التنبيهات</button></div><small>تعمل والتطبيق مفتوح على الشاشة أو في الخلفية.</small></div>':'<button class="go" data-n="on">🔔 فعّل التنبيه الصوتي وإشعارات الهاتف</button>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;
+ if(n=='on'){try{if('Notification'in window&&Notification.permission=='default')await Notification.requestPermission()}catch(x){}
+  on=true;try{localStorage.setItem('alon','1')}catch(x){}beep();aui();seen={};check();if(!alerts().length)$('st').textContent='تم التفعيل. سيصدر التنبيه عند وجود جلسة أو مستحق قريب.'}
+ if(n=='off'){on=false;stopRing();try{localStorage.setItem('alon','0')}catch(x){}aui()}
+ if(n=='test'){popup(['هذا اختبار للصوت والتنبيه'])}
+ if(n=='stop')stopRing()});
+const _draw=draw;draw=function(){_draw();aui();check()};
+setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+
+const EN={'Roltec':'Roltec','جارٍ التحميل…':'Loading…','الرئيسية':'Home','الجلسات':'Sessions','القضايا':'Cases','المحامين':'Lawyers','الحسابات':'Accounts','قضايا متداولة':'Active cases','جلسات اليوم':"Today's sessions",'خلال 7 أيام':'next 7 days','تنبيهات':'Alerts','لا توجد تنبيهات الآن. ابدأ بإضافة قضية ثم جلساتها.':'No alerts now. Start by adding a case, then its sessions.','باقي الجلسات':'Other sessions','لا توجد جلسات أخرى.':'No other sessions.','هذا الشهر':'This month','المحصل':'Collected','المصروف':'Expenses','الصافي':'Net','صافي':'net','دخل':'income','الشهر':'Month','الدخل':'Income','المصروفات':'Expenses','المبالغ بالجنيه المصري':'Amounts in Egyptian pounds (EGP)','مصروف':'expenses','الأرباح والخسائر':'Profit & Loss','إجمالي السنة':'Year total','لا توجد بيانات بعد.':'No data yet.','إضافة إلى':'Add to','رقم القضية أو التوكيل أو اسم الموكل':'Case no., power of attorney, or client name','تأجيل الجلسة':'Postpone session','تأجيل':'Postpone','انتهت':'Finished','أضف للتقويم':'Add to calendar','تعديل':'Edit','حذف':'Delete','اضغط للتأكيد':'Tap to confirm','تم السداد':'Mark paid','حفظ':'Save','إلغاء':'Cancel','تم':'Paid','مستحق':'Due','المستحق':'Due','المدفوع':'Paid','القرار':'Decision','تأجلت من':'Postponed from','ضد':'vs','توكيل':'POA','الأتعاب':'Fees','الباقي':'Remaining','جلسات قادمة':'Upcoming sessions','الاتفاق':'Agreement','جلسة':'Session','اليوم':'today','غداً':'tomorrow','متداولة':'Active','منتهية':'Closed',
+'أتعاب محصلة':'Fees collected','مرتب / نسبة محامي':'Lawyer salary / share','إيجار المكتب':'Office rent','كهرباء':'Electricity','مياه':'Water','إنترنت':'Internet','رسوم محاكم':'Court fees','نثريات':'Petty cash','مصروفات أخرى':'Other expenses',
+'القضية (للأتعاب)':'Case (for fees)','القضية':'Case','تاريخ الجلسة':'Session date','المحكمة / الدائرة':'Court / Circuit','المحامي المكلف':'Assigned lawyer','نبهني قبلها بـ (أيام)':'Remind me before (days)','المطلوب في الجلسة':'Required at session','قرار الجلسة':'Session decision','رقم القضية / العنوان':'Case no. / Title','سنة القضية':'Case year','لسنة':'of','قضية':'Case','اسم الموكل':'Client name','تليفون الموكل':'Client phone','الخصم':'Opponent','رقم التوكيل':'POA number','المحكمة':'Court','الدائرة':'Circuit','نوع القضية':'Case type','المحامي المسؤول':'Responsible lawyer','حالة القضية':'Case status','إجمالي الأتعاب':'Total fees','الاسم':'Name','التليفون':'Phone','المرتب أو النسبة المتفق عليها':'Agreed salary or percentage','النوع':'Type','المبلغ':'Amount','التاريخ / الاستحقاق':'Date / Due date','الحالة':'Status','المحامي':'Lawyer','ملاحظات':'Notes','مدني':'Civil','جنائي':'Criminal','أسرة':'Family','تجاري':'Commercial','عمالي':'Labor','إداري':'Administrative','أخرى':'Other',
+'تعذر الحفظ على هذا الجهاز':'Could not save on this device','لم يتم الحفظ، حاول مرة أخرى':'Not saved, please try again','أكمل التاريخ والبيانات الأساسية أولاً':'Please complete the date and required fields first','بياناتك محفوظة في حسابك':'Your data is saved in your account','تعذر تحميل البيانات':'Could not load data','البيانات محفوظة على هذا الجهاز فقط':'Data is saved on this device only','تعذر تنزيل ملف التقويم هنا':'Could not download the calendar file here','تم التفعيل. سيصدر التنبيه عند وجود جلسة أو مستحق قريب.':'Enabled. You will be alerted when a session or payment is due soon.',
+'🔔 فعّل التنبيه الصوتي وإشعارات الهاتف':'🔔 Enable sound alarm & phone notifications','🔔 التنبيهات الصوتية مفعّلة':'🔔 Sound alerts enabled','تجربة الصوت':'Test sound','إيقاف التنبيهات':'Turn off alerts','تعمل والتطبيق مفتوح على الشاشة أو في الخلفية.':'Works while the app is open on screen or in the background.','🔔 تنبيه هام':'🔔 Important alert','تم — إيقاف الصوت':'Done — stop sound','هذا اختبار للصوت والتنبيه':'This is a test of the sound and alert'};
+const AR='\\u0621-\\u064A',RX=new RegExp('(?<!['+AR+'])('+Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?!['+AR+'])','g');
+const PRE=[[/فات موعدها بـ (\d+) يوم/g,'Overdue by $1 day(s)'],[/بعد (\d+) يوم/g,'in $1 days'],[/(\d) ج(?![\u0621-\u064A])/g,'$1 EGP'],[/(^|، )تم(?=،|$)/g,'$1Paid']];
+function tr(s){PRE.forEach(([r,v])=>s=s.replace(r,v));s=s.replace(RX,m=>EN[m]).replace(/،\s?/g,', ');return s.replace(/^(\W*)([a-z])/,(a,b,c)=>b+c.toUpperCase())}
+let lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
+function walk(n){if(n.nodeType==3){if(n.__o===undefined)n.__o=n.nodeValue;const v=lang=='en'?tr(n.__o):n.__o;if(n.nodeValue!==v)n.nodeValue=v;return}
+ if(n.nodeType!=1||n.tagName=='SCRIPT')return;
+ ['placeholder','aria-label'].forEach(a=>{if(n.hasAttribute(a)){const k='__'+a;if(n[k]===undefined)n[k]=n.getAttribute(a);n.setAttribute(a,lang=='en'?tr(n[k]):n[k])}});
+ n.childNodes.forEach(walk)}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}const h=document.documentElement;h.lang=l;h.dir=l=='en'?'ltr':'rtl';$('lg').textContent=l=='en'?'العربية':'English';document.title=l=='en'?'Roltec':'Roltec';walk(document.body)}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-n=lang]'))setLang(lang=='en'?'ar':'en')});
+setLang(lang);
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id}=b.dataset,r=data[id];
+ if(a!='del')armed='';
+ if(a=='tab'){tab=id;draw()}if(a=='back')draw();if(a=='new')form(tab);
+ if(a=='edit')form(r.t,id);if(a=='post')form('sessions',id,true);
+ if(a=='done')save(id,{...r,done:true});if(a=='pay')save(id,{...r,paid:'تم'});
+ if(a=='ics')ics(r);
+ if(a=='del'){if(armed==id){armed='';save(id,null)}else{armed=id;draw()}}};
+const say=t=>$('msg').textContent=t;
+(()=>{
+ if(!window.firebase)return say('تأكد من الإنترنت وأعد فتح الصفحة');
+ firebase.initializeApp({apiKey:"AIzaSyC1SkS2KbnyvnNiiJnuz1UotLkzg1zQGJw",authDomain:"roltec-9faaf.firebaseapp.com",projectId:"roltec-9faaf",storageBucket:"roltec-9faaf.firebasestorage.app",messagingSenderId:"552625904421",appId:"1:552625904421:web:6245b23c8ddaf0588d58cc"});
+ const auth=firebase.auth(),db=firebase.firestore();
+ db.enablePersistence().catch(()=>{});
+ let dev,stop;
+ try{dev=localStorage.getItem('dev');if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem('dev',dev)}}catch(e){}
+ const kind=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?'phone':'pc';
+ const deny=t=>{say(t);auth.signOut()};
+ $('lf').onsubmit=async e=>{e.preventDefault();say('جارٍ الدخول…');
+  try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}catch(x){say('تعذر الدخول. راجع الإيميل وكلمة السر والإنترنت')}};
+ auth.onAuthStateChanged(async u=>{
+  if(stop){stop();stop=null}
+  if(!u){data={};col=null;$('lock').hidden=false;if($('msg').textContent=='جارٍ التحميل…')say('');return}
+  if(!dev)return deny('المتصفح يمنع الحفظ، افتح البرنامج من Chrome');
+  try{const ref=db.doc('clients/'+u.uid),c=(await ref.get()).data();
+   if(!c||c.active!==true)return deny('الحساب غير مفعّل، تواصل مع البائع');
+   if(!c[kind])await ref.update({[kind]:dev});
+   else if(c[kind]!==dev)return deny('الحساب مربوط بجهاز آخر، تواصل مع البائع');
+  }catch(x){return deny('تعذر التحقق من الحساب')}
+  col=db.collection('users/'+u.uid+'/items');
+  stop=col.onSnapshot(q=>{data={};q.docs.forEach(d=>data[d.id]=d.data());$('lock').hidden=true;say('');$('st').textContent='بياناتك محفوظة في حسابك';if(!$('ok'))draw()},()=>deny('تعذر تحميل البيانات'));
+ });
+})();
+</script></body></html>
