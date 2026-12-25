@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roltec</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="برنامج عربي لإدارة مكتب محاماة: القضايا والموكلين، رول الجلسات والتأجيلات والتنبيهات، حسابات المحامين وإيجار المكتب والمصروفات. A law office management app with sound alarm and phone notifications for important alerts.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +48,7 @@ label{display:block;margin:10px 0;font-weight:600}label input,label select{width
 #lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}#lock[hidden]{display:none}#lock form{width:100%;max-width:360px}#lock button{width:100%}
 </style></head><body><main>
 <div class="top"><h1>Roltec</h1><button id="th" type="button"></button><button id="lg" data-n="lang">English</button></div><small id="st">جارٍ التحميل…</small>
-<nav id="nav"></nav><div id="al"></div><div id="ov" hidden></div><div id="v"></div></main>
+<nav id="nav"></nav><div id="al"></div><div id="ov" hidden></div><div id="v"></div><p><button type="button" id="bk">تنزيل نسخة احتياطية</button> <button type="button" id="rs">استرجاع نسخة</button><input type="file" id="rf" accept=".json,application/json" hidden></p></main>
 <div id="lock"><form id="lf"><h2>Roltec — تسجيل الدخول</h2><label>الإيميل<input id="em" type="email" required autocomplete="username"></label><label>كلمة السر<input id="pw" type="password" required autocomplete="current-password"></label><button class="go">دخول</button><p id="msg" role="alert">جارٍ التحميل…</p></form></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -171,6 +172,13 @@ document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i
  if(a=='ics')ics(r);
  if(a=='del'){if(armed==id){armed='';save(id,null)}else{armed=id;draw()}}};
 const say=t=>$('msg').textContent=t;
+$('bk').onclick=()=>{if(!col)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'Roltec',data})],{type:'application/json'}));a.download='Roltec-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove()};
+$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f||!col)return;
+ try{const b=JSON.parse(await f.text());if(b.app!=='Roltec'||!b.data)throw 0;const L=Object.entries(b.data);
+  if(!confirm('سيتم استرجاع '+L.length+' سجل، وأي سجل موجود بنفس الرقم سيعود لحالته في النسخة. متابعة؟'))return;
+  for(const [id,d] of L)col.doc(id).set(d).catch(()=>alert('تعذر حفظ أحد السجلات'));
+  alert('تم الاسترجاع')}catch(e){alert('الملف ليس نسخة احتياطية صالحة')}};
 (()=>{
  if(!window.firebase)return say('تأكد من الإنترنت وأعد فتح الصفحة');
  firebase.initializeApp({apiKey:"AIzaSyC1SkS2KbnyvnNiiJnuz1UotLkzg1zQGJw",authDomain:"roltec-9faaf.firebaseapp.com",projectId:"roltec-9faaf",storageBucket:"roltec-9faaf.firebasestorage.app",messagingSenderId:"552625904421",appId:"1:552625904421:web:6245b23c8ddaf0588d58cc"});
