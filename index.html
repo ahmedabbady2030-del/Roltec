@@ -80,7 +80,7 @@ const sum=a=>a.reduce((s,x)=>s+(+x[1].amount||0),0);
 const local=()=>{try{localStorage.setItem('office',JSON.stringify(data))}catch(e){$('st').textContent='تعذر الحفظ على هذا الجهاز'}};
 async function save(id,v){const old=data[id];if(v)data[id]=v;else delete data[id];draw();
  if(!col)return local();
- try{v?await col.doc(id).set(v):await col.doc(id).delete()}catch(e){old?data[id]=old:delete data[id];draw();$('st').textContent='لم يتم الحفظ، حاول مرة أخرى'}}
+ (v?col.doc(id).set(v):col.doc(id).delete()).catch(e=>{old?data[id]=old:delete data[id];draw();$('st').textContent='لم يتم الحفظ، حاول مرة أخرى'})}
 const btn=(a,id,l)=>`<button data-a="${a}" data-id="${id}">${l}</button>`;
 function card([id,r]){const t=r.t;let h='',hot=false,extra='';
  if(t=='sessions'){const n=left(r.date),c=data[r.case]||{};hot=!r.done&&n<=+r.alert;
@@ -172,6 +172,7 @@ document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i
  if(a=='ics')ics(r);
  if(a=='del'){if(armed==id){armed='';save(id,null)}else{armed=id;draw()}}};
 const say=t=>$('msg').textContent=t;
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('bk').onclick=()=>{if(!col)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'Roltec',data})],{type:'application/json'}));a.download='Roltec-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove()};
 $('rs').onclick=()=>$('rf').click();
 $('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f||!col)return;
@@ -198,7 +199,7 @@ $('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f||!col
    if(!c||c.active!==true)return deny('الحساب غير مفعّل، تواصل مع البائع');
    if(!c[kind])await ref.update({[kind]:dev});
    else if(c[kind]!==dev)return deny('الحساب مربوط بجهاز آخر، تواصل مع البائع');
-  }catch(x){return deny('تعذر التحقق من الحساب')}
+  }catch(x){if(!navigator.onLine)return say('لا يوجد إنترنت، أول دخول يحتاج اتصال');return deny('تعذر التحقق من الحساب')}
   col=db.collection('users/'+u.uid+'/items');
   stop=col.onSnapshot(q=>{data={};q.docs.forEach(d=>data[d.id]=d.data());$('lock').hidden=true;say('');$('st').textContent='بياناتك محفوظة في حسابك';if(!$('ok'))draw()},()=>deny('تعذر تحميل البيانات'));
  });
